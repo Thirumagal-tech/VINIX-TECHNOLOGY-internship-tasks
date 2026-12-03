@@ -70,4 +70,76 @@ print("\nDataset Transformed Successfully!")
 print("Files Saved:")
 print("1. cleaned_daily.csv")
 print("2. transformed_daily.csv")
+print("\n--- STATISTICAL ANALYSIS ---")
+print("\nFollowers Statistics:")
+print(data["followers"].describe())
+print("\nMean Followers:")
+print(data["followers"].mean())
+print("\nMedian Followers:")
+print(data["followers"].median())
+print("\nMaximum Followers:")
+print(data["followers"].max())
+print("\nMinimum Followers:")
+print(data["followers"].min())
+print("\n--- TOP 10 USERS ---")
+top_users = data.nlargest(10, "followers")
+print(top_users[["username", "followers"]])
+print("\n--- RANK ANALYSIS ---")
+print("Average Rank:", data["rank"].mean())
+print("Best Rank:", data["rank"].min())
+print("Lowest Rank:", data["rank"].max())
+print("\n--- USER FOLLOWERS ANALYSIS ---")
+user_analysis = data.groupby("username")["followers"].mean()
+
+print(user_analysis.sort_values(ascending=False).head(10))
+
+
+# 5. Correlation Analysis
+print("\n--- CORRELATION ---")
+
+numeric_data = data.select_dtypes(include=np.number)
+
+print(numeric_data.corr())
+
+
+# 6. Data Visualization
+
+# Bar Chart - Top 10 Users
+plt.figure(figsize=(10, 5))
+
+plt.bar(top_users["username"], top_users["followers"])
+
+plt.title("Top 10 Users Based on Followers")
+plt.xlabel("Username")
+plt.ylabel("Followers")
+plt.xticks(rotation=45)
+
+plt.tight_layout()
+plt.show()
+
+
+# Line Chart - Followers Over Time
+plt.figure(figsize=(10, 5))
+
+daily_followers = data.groupby("date")["followers"].mean()
+plt.plot(daily_followers.index, daily_followers.values)
+plt.title("Average Followers Over Time")
+plt.xlabel("Date")
+plt.ylabel("Average Followers")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+plt.figure(figsize=(8, 5))
+plt.hist(data["followers"].dropna(), bins=10)
+plt.title("Followers Distribution")
+plt.xlabel("Followers")
+plt.ylabel("Frequency")
+plt.show()
+print("\n--- FINAL DATA ANALYSIS ---")
+print("Total Records:", len(data))
+print("Total Users:", data["username"].nunique())
+print("Average Followers:", data["followers"].mean())
+print("Highest Followers:", data["followers"].max())
+print("Lowest Followers:", data["followers"].min())
+print("\nData Analysis Completed Successfully!")
 
